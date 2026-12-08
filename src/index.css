@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Fragment Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --color-paper: #F1EFEB;
+  --color-paper-alt: #EAE7E1;
+  --color-ink: #141311;
+  --color-ink-muted: #5C5952;
+  --color-ink-faint: #8C8880;
+  --color-chamber: #0E0E0D;
+  --color-chamber-surface: #171614;
+  --color-vermilion: #EA4C1E;
+}
+
+@layer base {
+  html {
+    background-color: #F1EFEB;
+    color: #141311;
+    font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #F1EFEB;
+    color: #141311;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #EA4C1E;
+    color: #F1EFEB;
+  }
+}
+
+/* Editorial architectural hairline utility */
+.hairline-border {
+  border-color: rgba(20, 19, 17, 0.13);
+}
+
+.hairline-border-dark {
+  border-color: rgba(241, 239, 235, 0.14);
+}
+
+/* Animated SVG signal dash for architecture diagrams */
+@keyframes signalFlow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-signal-flow {
+  stroke-dasharray: 5 7;
+  animation: signalFlow 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-signal-flow {
+    animation: none;
+  }
+}
