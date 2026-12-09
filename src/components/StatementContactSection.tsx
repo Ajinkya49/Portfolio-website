@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowRight, ArrowUpRight, FileText, Mail, Phone } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Copy, FileText, Mail, Phone } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
+import { copyToClipboard } from '../utils/clipboard';
 import { DraftingRule } from './DraftingRule';
 
 interface StatementContactProps {
@@ -10,6 +12,16 @@ interface StatementContactProps {
 const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export function StatementContactSection({ onOpenResume }: StatementContactProps) {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    const ok = await copyToClipboard(PROFILE.email);
+    if (ok) {
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2400);
+    }
+  };
+
   return (
     <>
       {/* Editorial Statement Section */}
@@ -90,6 +102,29 @@ export function StatementContactSection({ onOpenResume }: StatementContactProps)
                   <span>Email Ajinkya</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
+
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  data-testid="contact-copy-email-btn"
+                  className={`inline-flex items-center gap-2 border px-5 py-3 font-mono text-[12px] whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-[#EA4C1E] ${
+                    copied
+                      ? 'border-[#EA4C1E] bg-[#EA4C1E] text-[#F1EFEB]'
+                      : 'border-[#141311]/30 bg-[#F1EFEB] text-[#141311] hover:border-[#141311]'
+                  }`}
+                >
+                  {copied ? (
+                    <>
+                      <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Copied Email</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Copy Email</span>
+                    </>
+                  )}
+                </button>
 
                 <button
                   type="button"

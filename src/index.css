@@ -60,6 +60,24 @@
   animation: signalFlow 1.4s linear infinite;
 }
 
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  [data-printable-cv="true"],
+  [data-printable-cv="true"] * {
+    visibility: visible;
+  }
+  [data-printable-cv="true"] {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #ffffff;
+    color: #141311;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

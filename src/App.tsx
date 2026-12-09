@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import { ROOMS, type ProjectCategory } from './data/portfolio';
 import { computeRoomProgress, type RoomProgressState } from './utils/navigation';
@@ -20,6 +20,8 @@ export default function App() {
     computeRoomProgress(ROOMS, [0], 160)
   );
 
+  const handleCloseResume = useCallback(() => setResumeOpen(false), []);
+
   const handleJumpToProject = (projectId: string) => {
     setProjectCategory('all');
     window.requestAnimationFrame(() => {
@@ -28,7 +30,17 @@ export default function App() {
         if (el) {
           el.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
-      }, 40);
+      }, 60);
+    });
+  };
+
+  const handleSelectDiscipline = (category: Exclude<ProjectCategory, 'all'>) => {
+    setProjectCategory(category);
+    window.requestAnimationFrame(() => {
+      const workEl = document.getElementById('work');
+      if (workEl) {
+        workEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     });
   };
 
@@ -76,7 +88,10 @@ export default function App() {
         />
 
         <main>
-          <HeroHall onOpenResume={() => setResumeOpen(true)} />
+          <HeroHall
+            onOpenResume={() => setResumeOpen(true)}
+            onSelectDiscipline={handleSelectDiscipline}
+          />
           <RecruiterFitBar onJumpToProject={handleJumpToProject} />
           <ProjectsSection
             category={projectCategory}
@@ -89,7 +104,7 @@ export default function App() {
           <StatementContactSection onOpenResume={() => setResumeOpen(true)} />
         </main>
 
-        <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
+        <ResumeModal open={resumeOpen} onClose={handleCloseResume} />
       </div>
     </MotionConfig>
   );

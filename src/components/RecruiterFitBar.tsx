@@ -7,6 +7,7 @@ import {
   RECRUITER_TRACKS,
   type RecruiterRoleTrackId
 } from '../data/portfolio';
+import { copyToClipboard } from '../utils/clipboard';
 import { DraftingRule } from './DraftingRule';
 
 interface RecruiterFitBarProps {
@@ -27,24 +28,11 @@ export function RecruiterFitBar({ onJumpToProject }: RecruiterFitBarProps) {
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
   const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(PROFILE.email);
+    const ok = await copyToClipboard(PROFILE.email);
+    if (ok) {
       setCopied(true);
-    } catch {
-      const textarea = document.createElement('textarea');
-      textarea.value = PROFILE.email;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        setCopied(true);
-      } finally {
-        document.body.removeChild(textarea);
-      }
+      window.setTimeout(() => setCopied(false), 2400);
     }
-    window.setTimeout(() => setCopied(false), 2400);
   };
 
   return (

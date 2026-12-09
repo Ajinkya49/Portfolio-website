@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Menu, X } from 'lucide-react';
 import { PROFILE, ROOMS } from '../data/portfolio';
@@ -12,6 +12,17 @@ interface HeaderProps {
 export function Header({ roomProgress, onOpenResume }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const navRooms = ROOMS.filter((r) => r.navVisible);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileOpen]);
 
   const handleNavClick = (id: string) => {
     setMobileOpen(false);
@@ -48,6 +59,7 @@ export function Header({ roomProgress, onOpenResume }: HeaderProps) {
                 <a
                   key={room.id}
                   href={`#${room.id}`}
+                  aria-current={isActive ? 'location' : undefined}
                   onClick={(e) => {
                     e.preventDefault();
                     handleNavClick(room.id);
@@ -147,7 +159,7 @@ export function Header({ roomProgress, onOpenResume }: HeaderProps) {
                 }}
                 className="mt-2 w-full bg-[#141311] px-4 py-3 text-left font-mono text-[12px] text-[#F1EFEB] transition-colors hover:bg-[#EA4C1E]"
               >
-                View Resume PDF ↗
+                View Resume / CV ↗
               </button>
             </nav>
           </motion.div>

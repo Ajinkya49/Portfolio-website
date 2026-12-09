@@ -27,7 +27,6 @@ export function RecognitionSection() {
 
         {/* Right Content */}
         <div className="px-5 py-12 sm:px-8 lg:col-span-8 lg:px-14 lg:py-16">
-          {/* Achievements Grid */}
           <div className="grid grid-cols-1 gap-x-10 gap-y-10 md:grid-cols-2">
             {ACHIEVEMENTS.map((item, idx) => (
               <motion.article
@@ -65,7 +64,6 @@ export function RecognitionSection() {
             ))}
           </div>
 
-          {/* Certifications Ledger */}
           <div className="mt-16">
             <DraftingRule className="mb-8" />
             <h3 className="font-mono text-[12px] tracking-[0.12em] text-[#5C5952]">

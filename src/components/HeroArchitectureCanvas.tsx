@@ -1,9 +1,12 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
+import { ArrowRight } from 'lucide-react';
+import type { ProjectCategory } from '../data/portfolio';
 
 interface CalloutSpec {
   id: 'data' | 'ai' | 'fullstack';
   label: string;
+  filterLabel: string;
   sub: string;
   anchorX: number;
   anchorY: number;
@@ -16,6 +19,7 @@ const CALLOUTS: CalloutSpec[] = [
   {
     id: 'data',
     label: 'DATA ENGINEER',
+    filterLabel: 'Data builds',
     sub: 'PySpark · Databricks · Star Schema',
     anchorX: 300,
     anchorY: 225,
@@ -26,6 +30,7 @@ const CALLOUTS: CalloutSpec[] = [
   {
     id: 'ai',
     label: 'APPLIED AI',
+    filterLabel: 'AI builds',
     sub: 'Gemini Vision · Scikit-learn',
     anchorX: 465,
     anchorY: 195,
@@ -36,16 +41,23 @@ const CALLOUTS: CalloutSpec[] = [
   {
     id: 'fullstack',
     label: 'FULL STACK',
+    filterLabel: 'Full-Stack builds',
     sub: 'React 19 · Chrome MV3 · Supabase',
     anchorX: 418,
     anchorY: 365,
     labelX: 516,
     labelY: 422,
-    summary: 'Built Promptive Sentry (MV3 + IndexedDB) and Civic AI with Google Maps & PL/pgSQL.'
+    summary: 'Shipped ZeroDeposit, Promptive Sentry (MV3 + IndexedDB), and Civic AI with PL/pgSQL.'
   }
 ];
 
-export function HeroArchitectureCanvas() {
+interface HeroArchitectureCanvasProps {
+  onSelectDiscipline?: (category: Exclude<ProjectCategory, 'all'>) => void;
+}
+
+export function HeroArchitectureCanvas({
+  onSelectDiscipline
+}: HeroArchitectureCanvasProps) {
   const [activeLayer, setActiveLayer] = useState<'data' | 'ai' | 'fullstack'>('data');
   const [pointer, setPointer] = useState({ x: 0, y: 0 });
 
@@ -104,7 +116,6 @@ export function HeroArchitectureCanvas() {
             </pattern>
           </defs>
 
-          {/* Architectural background plates matching reference aesthetic */}
           <rect
             x="435"
             y="255"
@@ -124,7 +135,6 @@ export function HeroArchitectureCanvas() {
             strokeWidth="1"
           />
 
-          {/* Orbital construction rings */}
           <motion.circle
             cx="380"
             cy="265"
@@ -147,7 +157,6 @@ export function HeroArchitectureCanvas() {
             strokeWidth="1"
           />
 
-          {/* Signal paths between core systems */}
           <path
             d="M 272 225 C 320 185, 415 180, 465 195"
             fill="none"
@@ -173,7 +182,6 @@ export function HeroArchitectureCanvas() {
             className="animate-signal-flow"
           />
 
-          {/* Core Architectural Monolith / Star Schema Core */}
           <g transform="translate(314, 224)">
             <rect
               x="0"
@@ -215,7 +223,6 @@ export function HeroArchitectureCanvas() {
             </text>
           </g>
 
-          {/* 3 Interactive Layer Nodes & Leader Lines */}
           {CALLOUTS.map((item) => {
             const isSelected = activeLayer === item.id;
             const offsetX = item.labelX < 300 ? item.labelX - 58 : item.labelX;
@@ -226,7 +233,6 @@ export function HeroArchitectureCanvas() {
                 onClick={() => setActiveLayer(item.id)}
                 className="cursor-pointer"
               >
-                {/* Thin architectural leader line */}
                 <line
                   x1={item.anchorX}
                   y1={item.anchorY}
@@ -236,7 +242,6 @@ export function HeroArchitectureCanvas() {
                   strokeOpacity={isSelected ? 0.95 : 0.45}
                   strokeWidth={isSelected ? 1.4 : 1}
                 />
-                {/* Anchor dot */}
                 <circle
                   cx={item.anchorX}
                   cy={item.anchorY}
@@ -258,7 +263,6 @@ export function HeroArchitectureCanvas() {
                   />
                 )}
 
-                {/* Callout label block */}
                 <g transform={`translate(${offsetX}, ${item.labelY - 26})`}>
                   <rect
                     x="-6"
@@ -296,7 +300,6 @@ export function HeroArchitectureCanvas() {
           })}
         </motion.svg>
 
-        {/* Vertical architectural stamp right edge (matching "Portrait, 2025") */}
         <span
           aria-hidden="true"
           className="hidden sm:block absolute right-3 bottom-6 font-mono text-[11px] tracking-wider text-[#5C5952] [writing-mode:vertical-rl] rotate-180"
@@ -307,7 +310,7 @@ export function HeroArchitectureCanvas() {
 
       {/* Interactive Layer Switcher & Live Caption Strip */}
       <div className="relative z-10 mt-4 flex flex-col gap-3 border-t hairline-border pt-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-1.5" role="group" aria-label="Core engineering focus">
+        <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Core engineering focus">
           {CALLOUTS.map((item) => {
             const isActive = item.id === activeLayer;
             return (
@@ -315,6 +318,7 @@ export function HeroArchitectureCanvas() {
                 key={item.id}
                 type="button"
                 onClick={() => setActiveLayer(item.id)}
+                aria-pressed={isActive}
                 className={`px-3 py-1.5 font-mono text-[11px] tracking-wider whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-[#EA4C1E] ${
                   isActive
                     ? 'bg-[#141311] text-[#F1EFEB]'
@@ -326,9 +330,21 @@ export function HeroArchitectureCanvas() {
             );
           })}
         </div>
-        <p className="text-[13px] leading-snug text-[#5C5952] max-w-md">
-          {selected.summary}
-        </p>
+        <div className="flex flex-col items-start gap-1.5 sm:items-end max-w-md">
+          <p className="text-[13px] leading-snug text-[#5C5952] sm:text-right">
+            {selected.summary}
+          </p>
+          {onSelectDiscipline && (
+            <button
+              type="button"
+              onClick={() => onSelectDiscipline(selected.id)}
+              className="inline-flex items-center gap-1 font-mono text-[11px] text-[#EA4C1E] hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-[#EA4C1E]"
+            >
+              <span>Filter {selected.filterLabel}</span>
+              <ArrowRight className="h-3 w-3" aria-hidden="true" />
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );

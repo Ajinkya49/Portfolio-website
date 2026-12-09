@@ -1,15 +1,16 @@
 import { motion } from 'motion/react';
 import { ArrowRight, ArrowUpRight, FileText } from 'lucide-react';
-import { PROFILE } from '../data/portfolio';
+import { PROFILE, type ProjectCategory } from '../data/portfolio';
 import { HeroArchitectureCanvas } from './HeroArchitectureCanvas';
 
 interface HeroHallProps {
   onOpenResume: () => void;
+  onSelectDiscipline?: (category: Exclude<ProjectCategory, 'all'>) => void;
 }
 
 const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-export function HeroHall({ onOpenResume }: HeroHallProps) {
+export function HeroHall({ onOpenResume, onSelectDiscipline }: HeroHallProps) {
   const scrollToProjects = () => {
     const el = document.getElementById('work');
     if (el) {
@@ -66,54 +67,58 @@ export function HeroHall({ onOpenResume }: HeroHallProps) {
               {PROFILE.heroBio}
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-4">
-              <button
-                type="button"
-                onClick={scrollToProjects}
-                className="inline-flex items-center gap-3 bg-[#141311] px-5 py-3 text-[14px] font-medium text-[#F1EFEB] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#EA4C1E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EA4C1E]"
-              >
-                <span>Projects</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </button>
+            <div className="mt-7 space-y-4">
+              <div className="flex flex-wrap items-center gap-4">
+                <button
+                  type="button"
+                  onClick={scrollToProjects}
+                  className="inline-flex items-center gap-3 bg-[#141311] px-5 py-3 text-[14px] font-medium text-[#F1EFEB] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#EA4C1E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EA4C1E]"
+                >
+                  <span>Projects</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </button>
 
-              <button
-                type="button"
-                onClick={onOpenResume}
-                className="inline-flex items-center gap-1.5 border-b border-[#141311]/35 py-2 text-[14px] font-medium text-[#141311] whitespace-nowrap shrink-0 transition-colors hover:border-[#EA4C1E] hover:text-[#EA4C1E] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EA4C1E]"
-              >
-                <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Resume</span>
-              </button>
+                <button
+                  type="button"
+                  onClick={onOpenResume}
+                  className="inline-flex items-center gap-1.5 border border-[#141311]/25 bg-transparent px-4 py-2.5 text-[14px] font-medium text-[#141311] whitespace-nowrap shrink-0 transition-colors hover:border-[#EA4C1E] hover:text-[#EA4C1E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EA4C1E]"
+                >
+                  <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Resume</span>
+                </button>
+              </div>
 
-              <a
-                href={PROFILE.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 border-b border-[#141311]/35 py-2 text-[14px] font-medium text-[#141311] whitespace-nowrap shrink-0 transition-colors hover:border-[#EA4C1E] hover:text-[#EA4C1E] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EA4C1E]"
-              >
-                <span>GitHub</span>
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1">
+                <a
+                  href={PROFILE.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 border-b border-[#141311]/35 py-1.5 text-[13px] font-medium text-[#141311] whitespace-nowrap shrink-0 transition-colors hover:border-[#EA4C1E] hover:text-[#EA4C1E] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EA4C1E]"
+                >
+                  <span>GitHub</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
 
-              <a
-                href={PROFILE.leetcodeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 border-b border-[#141311]/35 py-2 text-[14px] font-medium text-[#141311] whitespace-nowrap shrink-0 transition-colors hover:border-[#EA4C1E] hover:text-[#EA4C1E] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EA4C1E]"
-              >
-                <span>LeetCode</span>
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
+                <a
+                  href={PROFILE.leetcodeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 border-b border-[#141311]/35 py-1.5 text-[13px] font-medium text-[#141311] whitespace-nowrap shrink-0 transition-colors hover:border-[#EA4C1E] hover:text-[#EA4C1E] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EA4C1E]"
+                >
+                  <span>LeetCode</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
 
-              <a
-                href={PROFILE.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 border-b border-[#141311]/35 py-2 text-[14px] font-medium text-[#141311] whitespace-nowrap shrink-0 transition-colors hover:border-[#EA4C1E] hover:text-[#EA4C1E] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EA4C1E]"
-              >
-                <span>LinkedIn</span>
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
+                <a
+                  href={PROFILE.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 border-b border-[#141311]/35 py-1.5 text-[13px] font-medium text-[#141311] whitespace-nowrap shrink-0 transition-colors hover:border-[#EA4C1E] hover:text-[#EA4C1E] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EA4C1E]"
+                >
+                  <span>LinkedIn</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </div>
             </div>
           </motion.div>
         </div>
@@ -125,7 +130,7 @@ export function HeroHall({ onOpenResume }: HeroHallProps) {
           transition={{ duration: 0.65, delay: 0.12 }}
           className="lg:col-span-8"
         >
-          <HeroArchitectureCanvas />
+          <HeroArchitectureCanvas onSelectDiscipline={onSelectDiscipline} />
         </motion.div>
       </div>
     </section>

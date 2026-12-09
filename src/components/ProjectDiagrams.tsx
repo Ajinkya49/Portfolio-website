@@ -199,7 +199,6 @@ function UberEtlSvg({ selectedNodeId, onSelectNode }: SvgDiagramProps) {
         etl &amp; star schema flow
       </text>
 
-      {/* Top row: Ingestion -> Storage -> Compute */}
       <g onClick={() => onSelectNode('raw')} className="cursor-pointer">
         <rect
           x="10"
@@ -261,7 +260,6 @@ function UberEtlSvg({ selectedNodeId, onSelectNode }: SvgDiagramProps) {
       <DraftingConnector x1={600} y1={63} x2={634} y2={63} delay={0.3} signal={false} />
       <DraftingConnector x1={634} y1={63} x2={634} y2={145} delay={0.35} />
 
-      {/* Star Schema Warehouse */}
       <text x="8" y="128" fill="#5C5952" fontSize="11" fontFamily="Fragment Mono, monospace">
         warehouse · normalized star schema
       </text>
@@ -759,7 +757,6 @@ function PromptiveInteractivePreview() {
       className="grid grid-cols-1 gap-4 md:grid-cols-12"
       data-testid="promptive-preview"
     >
-      {/* Simulated Active Host Browser Tab */}
       <div className="border hairline-border bg-[#F1EFEB] p-4 md:col-span-7">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b hairline-border pb-2.5">
           <span className="font-mono text-[10px] text-[#5C5952]">
@@ -810,7 +807,6 @@ function PromptiveInteractivePreview() {
         </div>
       </div>
 
-      {/* Simulated MV3 Side Panel */}
       <div className="border border-[#141311] bg-[#141311] p-4 text-[#F1EFEB] md:col-span-5">
         <div className="flex items-center justify-between border-b border-[#F1EFEB]/15 pb-2.5">
           <span className="font-mono text-[10px] tracking-wider text-[#EA4C1E]">
@@ -819,7 +815,7 @@ function PromptiveInteractivePreview() {
           <span className="font-mono text-[10px] text-[#9E9A90]">Zustand</span>
         </div>
 
-        <div className="mt-3 flex gap-1.5">
+        <div className="mt-3 flex flex-wrap gap-1.5">
           {PROMPTIVE_PRESETS.map((item, idx) => (
             <button
               key={item.id}
@@ -889,7 +885,7 @@ const CIVIC_WARDS = [
     issue: 'Road surface pothole cluster at Sector 19',
     status: 'Verified',
     count: 12,
-    x: 248,
+    x: 214,
     y: 136
   }
 ];
@@ -903,7 +899,6 @@ function CivicAiInteractivePreview() {
       className="grid grid-cols-1 gap-4 md:grid-cols-12"
       data-testid="civic-preview"
     >
-      {/* Stylized Spatial Pin Map */}
       <div className="border hairline-border bg-[#F1EFEB] p-4 md:col-span-6">
         <div className="flex items-center justify-between border-b hairline-border pb-2">
           <span className="font-mono text-[10px] text-[#5C5952]">
@@ -931,6 +926,7 @@ function CivicAiInteractivePreview() {
 
           {CIVIC_WARDS.map((item, idx) => {
             const active = idx === selectedWardIdx;
+            const alignLeft = item.x > 180;
             return (
               <g
                 key={item.ward}
@@ -951,8 +947,9 @@ function CivicAiInteractivePreview() {
                   fill={active ? '#EA4C1E' : '#141311'}
                 />
                 <text
-                  x={item.x + 10}
+                  x={alignLeft ? item.x - 10 : item.x + 10}
                   y={item.y + 4}
+                  textAnchor={alignLeft ? 'end' : 'start'}
                   fill="#141311"
                   fontSize="9.5"
                   fontFamily="Fragment Mono, monospace"
@@ -965,7 +962,6 @@ function CivicAiInteractivePreview() {
         </svg>
       </div>
 
-      {/* Ward PL/pgSQL Ledger */}
       <div className="border hairline-border bg-[#F1EFEB] p-4 md:col-span-6 flex flex-col justify-between">
         <div>
           <div className="flex items-center justify-between border-b hairline-border pb-2">

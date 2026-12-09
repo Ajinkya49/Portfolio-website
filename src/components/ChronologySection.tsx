@@ -38,24 +38,24 @@ export function ChronologySection() {
               >
                 {idx > 0 && <DraftingRule className="mb-7" />}
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-12">
-                <span className="font-mono text-[14px] font-medium tabular-nums text-[#EA4C1E] sm:col-span-3">
-                  {group.year}
-                </span>
+                  <span className="font-mono text-[14px] font-medium tabular-nums text-[#EA4C1E] sm:col-span-3">
+                    {group.year}
+                  </span>
 
-                <ul className="space-y-5 sm:col-span-9">
-                  {group.entries.map((entry) => (
-                    <li key={entry.title}>
-                      <p className="text-[16px] font-medium leading-snug text-[#141311]">
-                        {entry.title}
-                      </p>
-                      {entry.subtitle && (
-                        <p className="mt-1 text-[14px] leading-relaxed text-[#5C5952]">
-                          {entry.subtitle}
+                  <ul className="space-y-5 sm:col-span-9">
+                    {group.entries.map((entry) => (
+                      <li key={entry.title}>
+                        <p className="text-[16px] font-medium leading-snug text-[#141311]">
+                          {entry.title}
                         </p>
-                      )}
-                    </li>
-                  ))}
-                </ul>
+                        {entry.subtitle && (
+                          <p className="mt-1 text-[14px] leading-relaxed text-[#5C5952]">
+                            {entry.subtitle}
+                          </p>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </motion.li>
             ))}

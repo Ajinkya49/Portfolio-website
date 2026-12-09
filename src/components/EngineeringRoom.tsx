@@ -42,7 +42,6 @@ export function EngineeringRoom() {
             Pipelines, models, and full-stack systems—each tied to measurable engineering proof.
           </motion.p>
 
-          {/* Interactive Projection Diagram (Echoing Fig. 3 in Reference) */}
           <figure className="mt-10 border hairline-border-dark bg-[#141311] p-5 sm:p-7">
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
               <span className="font-mono text-[11px] tracking-wider text-[#9E9A90]">
@@ -85,17 +84,15 @@ export function EngineeringRoom() {
                 role="img"
                 aria-label="Comparison curve showing raw unpartitioned scan latency rising steeply versus bounded Star Schema warehouse latency"
               >
-                {/* Axes */}
                 <line x1="48" y1="26" x2="48" y2="188" stroke="#F1EFEB" strokeOpacity="0.35" />
                 <line x1="48" y1="188" x2="686" y2="188" stroke="#F1EFEB" strokeOpacity="0.35" />
-                <text x="28" y="34" fill="#9E9A90" fontSize="11" fontFamily="Fragment Mono, monospace">
+                <text x="20" y="34" fill="#9E9A90" fontSize="11" fontFamily="Fragment Mono, monospace">
                   cost
                 </text>
                 <text x="652" y="206" fill="#9E9A90" fontSize="11" fontFamily="Fragment Mono, monospace">
                   rows
                 </text>
 
-                {/* Target SLA threshold */}
                 <line
                   x1="48"
                   y1="126"
@@ -109,7 +106,6 @@ export function EngineeringRoom() {
                   SLA
                 </text>
 
-                {/* Unindexed full scan curve */}
                 <motion.path
                   initial={{ pathLength: 0 }}
                   animate={{ pathLength: 1 }}
@@ -123,7 +119,6 @@ export function EngineeringRoom() {
                   raw unpartitioned CSV scan
                 </text>
 
-                {/* Star schema curve */}
                 <motion.path
                   initial={{ pathLength: 0 }}
                   animate={{ pathLength: 1 }}
@@ -137,7 +132,6 @@ export function EngineeringRoom() {
                   PySpark + Star Schema (fact_trips + dims)
                 </text>
 
-                {/* Crossing highlight */}
                 <line x1="382" y1="126" x2="382" y2="188" stroke="#EA4C1E" strokeWidth="1.2" />
                 <circle cx="382" cy="126" r="4" fill="#EA4C1E" />
                 <text x="374" y="206" fill="#EA4C1E" fontSize="11" fontFamily="Fragment Mono, monospace">
@@ -153,26 +147,23 @@ export function EngineeringRoom() {
               >
                 <line x1="48" y1="26" x2="48" y2="188" stroke="#F1EFEB" strokeOpacity="0.35" />
                 <line x1="48" y1="188" x2="686" y2="188" stroke="#F1EFEB" strokeOpacity="0.35" />
-                <text x="20" y="34" fill="#9E9A90" fontSize="11" fontFamily="Fragment Mono, monospace">
+                <text x="16" y="34" fill="#9E9A90" fontSize="11" fontFamily="Fragment Mono, monospace">
                   acc%
                 </text>
                 <text x="642" y="206" fill="#9E9A90" fontSize="11" fontFamily="Fragment Mono, monospace">
                   iter
                 </text>
 
-                {/* 94% line */}
                 <line x1="48" y1="54" x2="686" y2="54" stroke="#EA4C1E" strokeOpacity="0.45" strokeDasharray="4 4" />
                 <text x="58" y="46" fill="#EA4C1E" fontSize="10" fontFamily="Fragment Mono, monospace">
                   Mental Fitness Prediction (Scikit-learn): 94%+ classification accuracy
                 </text>
 
-                {/* 78% line */}
                 <line x1="48" y1="96" x2="686" y2="96" stroke="#F1EFEB" strokeOpacity="0.3" strokeDasharray="4 4" />
                 <text x="58" y="88" fill="#F1EFEB" fillOpacity="0.85" fontSize="10" fontFamily="Fragment Mono, monospace">
                   AgriAI Pilot (Gemini Vision): 78%
                 </text>
 
-                {/* Iterative validation progression */}
                 <motion.path
                   initial={{ pathLength: 0 }}
                   animate={{ pathLength: 1 }}
@@ -212,7 +203,6 @@ export function EngineeringRoom() {
             </figcaption>
           </figure>
 
-          {/* 2-Column Capabilities Matrix */}
           <ul className="mt-14 grid grid-cols-1 gap-x-12 gap-y-10 md:grid-cols-2">
             {CAPABILITIES.map((cap, idx) => (
               <motion.li
